@@ -34,14 +34,8 @@
           };
         };
         plugins.lspconfig.enable = true;
-        lsp.inlayHints.enable = true;
-        lsp.servers.pyright.enable = true;
         opts.number = true;
         extraConfigLua = ''
-          vim.diagnostic.config({
-            virtual_text = false
-          })
-
           -- Show line diagnostics automatically in hover window
           vim.o.updatetime = 1000
           vim.cmd [[autocmd CursorHold * lua vim.diagnostic.open_float(nil, {focus=false})]]
