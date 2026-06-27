@@ -1,14 +1,14 @@
 {
   description = "A base nixvim configuration to be imported by other projects and nix configs";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixvim.url = "github:nix-community/nixvim";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
   };
   outputs = { self, nixpkgs, nixvim }: let
     systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
     lib = nixpkgs.lib;
-  in (builtins.foldl' lib.recursiveUpdate { } (builtins.map (system: {
-    packages.${system}.default = nixvim.legacyPackages.${system}.makeNixvim {
+  in {
+    nixvimConfig = {  
       colorschemes.everforest.enable = true;
       plugins.cmp = {
         enable = true;
@@ -42,5 +42,8 @@
           vim.keymap.set({'n', 'i', 'v'}, '<C-t>', '<Cmd>NvimTreeToggle<CR>', {})
         '';
     };
-  }) systems));
-} 
+    makeNixvim = (builtins.foldl' lib.recursiveUpdate { } (builtins.map (system: {
+      ${system} = nixvim.legacyPackages.${system}.makeNixvim;
+    }) systems));
+  };
+}
