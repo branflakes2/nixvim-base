@@ -7,7 +7,7 @@
   outputs = { self, nixpkgs, nixvim }: let
     systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
     lib = nixpkgs.lib;
-  in {
+  in rec {
     nixvimConfig = {  
       colorschemes.everforest.enable = true;
       plugins.cmp = {
@@ -43,7 +43,7 @@
         '';
     };
     makeNixvim = (builtins.foldl' lib.recursiveUpdate { } (builtins.map (system: {
-      ${system} = nixvim.legacyPackages.${system}.makeNixvim;
+      ${system} = addtlConfig: (nixvim.legacyPackages.${system}.makeNixvim (lib.recursiveUpdate nixvimConfig addtlConfig));
     }) systems));
   };
 }
